@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Sadky from "../components/Sadky.astro";
+import Formaty from "../components/Formaty.astro";
+import Den from "../components/Den.astro";
+import Spokii from "../components/Spokii.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import { sadky, email, socials } from "../data/rio";
+
+const title = "Приватний дитячий садок у Львові та Брюховичах — РІО";
+const description = "Ліцензований приватний садок РІО з 2015 року: діти від 2 років, групи до 12, пн–пт до 19:00. Личаківська, Стрийська, Брюховичі.";
+
+// JSON-LD only from facts (concept.md «SEO головної»): three ChildCare locations + the organisation.
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "#rio",
+      name: "Приватний дитячий садок «РІО»",
+      email,
+      foundingDate: "2015",
+      sameAs: socials.map((s) => s.url),
+    },
+    ...sadky.map((s) => ({
+      "@type": "ChildCare",
+      name: `Дитячий садок «РІО», ${s.street}`,
+      parentOrganization: { "@id": "#rio" },
+      telephone: s.tel,
+      email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: s.address.replace(/^м\. Львів, |^Брюховичі, /, ""),
+        addressLocality: s.city,
+        addressRegion: "Львівська область",
+        addressCountry: "UA",
+      },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: s.opens,
+        closes: "19:00",
+      },
+    })),
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Sadky />
+  <Formaty />
+  <Den />
+  <Spokii />
+  <Kontakty />
+  <Footer slot="footer" />
+</Base>

@@ -1,0 +1,41 @@
+---
+// Address plate: the pentagon from the RIO logo with the house number. The shape is decorative; the number is text.
+interface Props { number: string; size?: "hero" | "card" | "contact" | "mini"; class?: string; }
+const { number, size = "card", class: cls } = Astro.props;
+const points = "1,27 62,1 99,60 80,97 4,97";
+---
+<span class:list={["plate", `plate--${size}`, cls]} aria-hidden="true">
+  <svg class="plate__svg" viewBox="0 0 100 98" preserveAspectRatio="none" focusable="false">
+    <polygon class="plate__shape" points={points} vector-effect="non-scaling-stroke" />
+    <polygon class="plate__fill" points={points} />
+  </svg>
+  <span class="plate__num tnum">{number}</span>
+</span>
+
+<style>
+  .plate { position: relative; display: inline-grid; flex: none; aspect-ratio: 100 / 98; }
+  .plate__svg { grid-area: 1 / 1; width: 100%; height: 100%; overflow: visible; }
+  .plate__shape { fill: var(--color-accent); stroke: none; }
+  .plate__fill { fill: var(--color-text); opacity: 0; transition: opacity var(--dur-select) var(--ease-out); }
+  .plate__num {
+    grid-area: 1 / 1; align-self: end; justify-self: start; position: relative;
+    padding: 0 0 13% 13%;
+    font-family: var(--font-display); font-weight: var(--weight-bold); line-height: 1; letter-spacing: -0.03em;
+    color: var(--color-accent-ink);
+    transition: color var(--dur-select) var(--ease-out);
+  }
+  .plate--hero { width: 6.5rem; }
+  .plate--hero .plate__shape { fill: var(--color-bg); }
+  .plate--hero .plate__num { font-size: var(--fs-plate-hero); }
+  .plate--card { width: clamp(7.5rem, 5rem + 7vw, 11.25rem); }
+  .plate--card .plate__num { font-size: var(--fs-plate); }
+  .plate--mini { width: 2.5rem; }
+  .plate--mini .plate__num { font-size: 0.8125rem; padding: 0 0 14% 12%; }
+  .plate--contact { width: 5.5rem; }
+  .plate--contact .plate__shape { fill: none; stroke: var(--color-signal-dark); stroke-width: 2px; }
+  .plate--contact .plate__num { font-size: 2rem; color: var(--color-signal-dark); }
+  @media (max-width: 47.99rem) {
+    .plate--hero { width: 100%; max-width: 6.5rem; }
+    .plate--hero .plate__num { font-size: 1.875rem; }
+  }
+</style>

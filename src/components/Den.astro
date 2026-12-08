@@ -1,0 +1,59 @@
+---
+// «Англійська, логопед і 9 гуртків»: specialists as ruled rows, clubs as a typographic flow, one client image slot.
+const care = ["Англійська мова", "Логопед", "Психолог", "Медичний супровід", "Збалансоване харчування", "Власні розвивальні програми"];
+const clubs = ["аплікація", "кулінарія", "ліплення", "малювання", "музика", "хореографія", "гімнастика", "дитячий фітнес", "танці"];
+---
+<section id="den" class="den" aria-labelledby="den-title">
+  <div class="container">
+    <h2 class="h2 den__title" id="den-title">Англійська, логопед і&nbsp;9&nbsp;гуртків</h2>
+
+    <div class="den__grid" data-reveal>
+      <ul class="care" aria-label="Фахівці й щоденний супровід">
+        {care.map((c) => (
+          <li class="care__row"><span class="care__name">{c}</span></li>
+        ))}
+      </ul>
+
+      <figure class="slot den__slot">
+        <div class="slot__frame slot__frame--wide">
+          <span>Зображення клієнта: заняття в групі</span>
+        </div>
+      </figure>
+    </div>
+
+    <div class="clubs" data-reveal style="--reveal-delay:60ms">
+      <h3 class="clubs__title">Гуртки</h3>
+      <ul class="clubs__flow">
+        {clubs.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .den { padding-block: var(--section-y); border-top: 1px solid var(--color-line-strong); }
+  .den__title { max-width: 16ch; }
+  .den__grid { display: grid; gap: var(--s-6); margin-top: var(--s-6); }
+
+  .care { border-top: var(--border) solid var(--color-text); }
+  .care__row { display: flex; align-items: center; min-height: 3.5rem; padding-block: var(--s-3); border-bottom: 1px solid var(--color-line-strong); }
+  .care__name { font-weight: var(--weight-bold); font-size: var(--fs-title); line-height: var(--lh-title); }
+
+  .clubs { margin-top: var(--s-8); }
+  .clubs__title { color: var(--color-muted); font-size: var(--fs-body); font-weight: var(--weight-regular); }
+  .clubs__flow { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); margin-top: var(--s-3); }
+  .clubs__flow li {
+    font-family: var(--font-display); font-weight: var(--weight-bold);
+    font-size: var(--fs-flow); line-height: 1.15; letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 64rem) {
+    .den__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+    .care { grid-column: 1 / span 6; }
+    .den__slot { grid-column: 8 / span 5; display: grid; }
+    .den__slot :global(.slot__frame--wide) { aspect-ratio: auto; height: 100%; }
+    .clubs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: baseline; }
+    .clubs__title { grid-column: 1 / span 2; }
+    .clubs__flow { grid-column: 3 / span 10; }
+  }
+</style>

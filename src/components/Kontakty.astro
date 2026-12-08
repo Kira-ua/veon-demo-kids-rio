@@ -1,0 +1,102 @@
+---
+// «Подзвоніть у свій садок»: dark closing band with the three sadky, e-mail, socials; the footer row follows it.
+import Pentagon from "./Pentagon.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { sadky, email, socials, priceNote, applyNote } from "../data/rio";
+---
+<section id="kontakty" class="kontakty" data-rec="R-012,R-004" aria-labelledby="kontakty-title">
+  <div class="container">
+    <h2 class="h2" id="kontakty-title">Подзвоніть у свій садок</h2>
+
+    <ul class="contacts" data-reveal>
+      {sadky.map((s) => (
+        <li class="contact">
+          <Pentagon number={s.number} size="contact" />
+          <div class="contact__body">
+            <h3 class="contact__title">{s.street}</h3>
+            <p class="contact__addr">{s.address}</p>
+            <p class="contact__hours">{s.hours}</p>
+            <a class="contact__tel tnum" href={`tel:${s.tel}`}><span class="visually-hidden">Подзвонити в садок {s.street}: </span>{s.phone}</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="kontakty__extra">
+      <div class="kontakty__mail">
+        <p class="kontakty__label">Не можете зараз говорити? Напишіть:</p>
+        <a class="kontakty__email" href={`mailto:${email}`}>
+          <Icon name="mail" />
+          <span>{email}</span>
+        </a>
+      </div>
+      <div class="kontakty__side">
+        <p>{priceNote}</p>
+        <p><FutureLink note={applyNote}>Онлайн-заявка</FutureLink></p>
+        <ul class="socials" aria-label="Соцмережі РІО">
+          {socials.map((s) => (
+            <li>
+              <a class="social" href={s.url} target="_blank" rel="noopener">
+                <Icon name={s.name === "Instagram" ? "instagram" : "facebook"} />
+                <span>{s.name}<span class="visually-hidden"> (нова вкладка)</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kontakty {
+    --color-focus: var(--color-signal-dark);
+    padding-block: var(--section-y) var(--s-8);
+    background: var(--color-text); color: var(--color-bg);
+  }
+  .contacts { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--s-6); border-top: var(--border) solid var(--color-bg); }
+  .contact { display: flex; align-items: flex-start; gap: var(--s-5); padding-block: var(--s-5); border-bottom: 1px solid var(--color-line-dark); }
+  .contact__body { display: grid; gap: var(--s-1); min-width: 0; }
+  .contact__title { font-family: var(--font-display); }
+  .contact__addr, .contact__hours { font-size: var(--fs-small); }
+  .contact__tel {
+    display: inline-flex; align-items: center; justify-self: start; min-height: var(--tap); margin-top: var(--s-2);
+    font-weight: var(--weight-bold); font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem); line-height: 1.1;
+    text-decoration: none; border-bottom: var(--border) solid transparent;
+    transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  }
+  .contact__tel:hover { color: var(--color-signal-dark); border-bottom-color: var(--color-signal-dark); }
+
+  .kontakty__extra { display: grid; gap: var(--s-6); margin-top: var(--s-7); }
+  .kontakty__label { font-size: var(--fs-small); }
+  .kontakty__email {
+    display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--tap); margin-top: var(--s-2);
+    font-weight: var(--weight-bold); font-size: var(--fs-title); text-decoration: none; overflow-wrap: anywhere;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .kontakty__email :global(svg) { width: var(--icon); height: var(--icon); flex: none; color: var(--color-signal-dark); }
+  .kontakty__email:hover { color: var(--color-signal-dark); }
+  .kontakty__side { display: grid; gap: var(--s-3); align-content: start; }
+  .kontakty__side :global(.future-link) { color: var(--color-bg); min-height: var(--tap); }
+  .kontakty__side :global(.future-link__note) { background: var(--color-bg); color: var(--color-text); }
+
+  .socials { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+  .social {
+    display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap);
+    font-weight: var(--weight-bold); text-decoration: none;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .social :global(svg) { width: var(--icon); height: var(--icon); }
+  .social:hover { color: var(--color-signal-dark); }
+
+  @media (min-width: 64rem) {
+    .contacts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .contact { padding: var(--s-6) var(--s-5) var(--s-6) 0; border-bottom: 0; }
+    .contact + .contact { padding-left: var(--s-5); border-left: 1px solid var(--color-line-dark); }
+    .kontakty__extra { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-top: var(--s-6); border-top: 1px solid var(--color-line-dark); }
+    .kontakty__mail { grid-column: 1 / span 6; }
+    .kontakty__side { grid-column: 8 / span 5; }
+  }
+  .kontakty__side :global(.future-link:hover) { color: var(--color-signal-dark); }
+</style>

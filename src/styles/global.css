@@ -1,0 +1,103 @@
+/* Base: reset, accessibility, typography and shared pieces. Values only via tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: var(--color-muted) var(--color-bg); }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--lh-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-signal);
+}
+::selection { background: var(--color-accent); color: var(--color-text); }
+img, video, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1, h2 { font-family: var(--font-display); font-weight: var(--weight-bold); letter-spacing: -0.02em; }
+h3 { font-family: var(--font-body); font-weight: var(--weight-bold); font-size: var(--fs-title); line-height: var(--lh-title); }
+p, dl, dd, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: var(--border) solid var(--color-focus); outline-offset: 3px; }
+.skip-link { position: absolute; left: var(--s-4); top: -100px; z-index: 100; padding: var(--s-3) var(--s-4); background: var(--color-text); color: var(--color-bg); border-radius: var(--radius); }
+.skip-link:focus { top: var(--s-4); }
+.container { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Section heads */
+.h2 { font-size: var(--fs-h2); line-height: var(--lh-head); max-width: 18ch; }
+.lead { font-size: var(--fs-lead); line-height: 1.45; max-width: 36ch; }
+.note { color: var(--color-muted); font-size: var(--fs-small); line-height: 1.4; }
+
+/* Buttons: one filled primary per screen, outlined secondary */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: var(--btn-h); padding: 0 var(--s-5);
+  border-radius: var(--radius); border: var(--border) solid var(--color-text);
+  font-family: var(--font-body); font-weight: var(--weight-bold); font-size: var(--fs-body); line-height: 1;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn svg { width: var(--icon); height: var(--icon); flex: none; }
+.btn--primary { background: var(--color-text); color: var(--color-bg); }
+.btn--primary:hover { background: var(--color-bg); color: var(--color-text); }
+.btn--secondary { min-height: var(--btn2-h); background: transparent; color: var(--color-text); }
+.btn--secondary:hover { background: var(--color-text); color: var(--color-bg); }
+.btn:active { transform: translateY(1px); }
+
+/* Text link with signal colour */
+.link { color: var(--color-signal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--dur-micro) var(--ease-out); }
+.link:hover { color: var(--color-text); }
+
+/* Client image stand-in (photos come from the client, R-007) */
+.slot__frame {
+  display: grid; place-items: center; padding: var(--s-5);
+  background: var(--color-well);
+  border: var(--border) dashed var(--color-muted); border-radius: var(--radius);
+  color: var(--color-muted); font-size: var(--fs-small); text-align: center;
+}
+.slot__frame--wide { aspect-ratio: 16 / 9; }
+
+
+/* Pentagon from the logo: the only shape of the page */
+.pentagon { clip-path: var(--pentagon); background: var(--color-accent); }
+
+/* Reveal-on-scroll hook (src/scripts/reveal.ts). Hidden only once scripting runs (.js on <html>). */
+[data-reveal] { transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.js [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(var(--rise)); }
+@media (max-width: 47.99rem) {
+  [data-reveal] { transition-delay: 0ms; }
+  .js [data-reveal]:not(.is-visible) { transform: none; }
+}
+[id] { scroll-margin-top: var(--header-h, 0px); }
+
+/* FutureLink: inactive item for a page that is not built yet */
+.future-link {
+  position: relative; display: inline-flex; align-items: center; cursor: default;
+  color: var(--color-muted); text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.25em;
+}
+.future-link[aria-disabled="true"]:hover { color: var(--color-text); }
+.future-link[aria-disabled="true"]:active { transform: none; }
+.future-link__note[aria-hidden="true"] {
+  position: absolute; left: 0; top: calc(100% + var(--s-2)); transform: translateY(-4px);
+  white-space: nowrap; padding: var(--s-2) var(--s-3); font-size: var(--fs-small); font-weight: var(--weight-regular); line-height: 1.2;
+  background: var(--color-text); color: var(--color-bg); border-radius: var(--radius);
+  opacity: 0; pointer-events: none; z-index: 20;
+  transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.future-link:hover .future-link__note { opacity: 1; transform: translateY(0); transition-delay: 800ms; }
+.future-link:focus-visible .future-link__note { opacity: 1; transform: translateY(0); transition-delay: 0ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+  .js [data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+  .btn:active { transform: none; }
+}

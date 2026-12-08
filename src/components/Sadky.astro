@@ -1,0 +1,116 @@
+---
+// «Три адреси РІО»: three equal columns divided by hairlines. The phone is the largest text in each column.
+import Pentagon from "./Pentagon.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { sadky, priceNote, futureNote } from "../data/rio";
+---
+<section id="sadky" class="sadky" data-rec="R-003" aria-labelledby="sadky-title">
+  <div class="container">
+    <div class="sadky__head">
+      <h2 class="h2" id="sadky-title">Три адреси РІО</h2>
+      <p class="lead">У кожного садка свій телефон і графік. Оберіть найближчий і телефонуйте прямо туди.</p>
+    </div>
+
+    <div class="sadky__cols" data-reveal>
+      {sadky.map((s) => (
+        <article class="sadok" id={s.id} aria-labelledby={`${s.id}-title`}>
+          <div class="sadok__top">
+            <Pentagon number={s.number} size="card" />
+            <div class="sadok__name">
+              <h3 class="sadok__title" id={`${s.id}-title`} tabindex="-1">{s.line}</h3>
+              <p class="sadok__addr">{s.place}</p>
+            </div>
+          </div>
+          <p class="sadok__hours">Графік: {s.hours}</p>
+          <a class="btn btn--secondary sadok__route" href={s.map} target="_blank" rel="noopener" aria-label={`Маршрут до садка ${s.street}, карта в новій вкладці`}>
+            <Icon name="route" />
+            <span>Маршрут</span>
+          </a>
+          <a class="sadok__tel tnum" href={`tel:${s.tel}`}>
+            <Icon name="phone" />
+            <span><span class="visually-hidden">Подзвонити в садок {s.street}: </span>{s.phone}</span>
+          </a>
+          <div class="sadok__more">
+            <FutureLink note={futureNote}>Сторінка садка</FutureLink>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="sadky__price">{priceNote}</p>
+  </div>
+</section>
+
+<script>
+  // Effect 2: a plate in the hero leads to its card. The card is outlined (CSS :target) and its plate fills;
+  // focus moves to the card heading without a second jump.
+  const focusTarget = () => {
+    const id = location.hash.slice(1);
+    if (!id.startsWith("sadok-")) return;
+    document.getElementById(`${id}-title`)?.focus({ preventScroll: true });
+  };
+  window.addEventListener("hashchange", focusTarget);
+  if (location.hash) focusTarget();
+</script>
+
+<style>
+  .sadky { padding-block: var(--section-y); }
+  .sadky__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .sadky__cols { display: grid; grid-template-columns: minmax(0, 1fr); border-top: var(--border) solid var(--color-text); }
+
+  .sadok {
+    position: relative; display: grid; align-content: start; gap: var(--s-4);
+    padding: var(--s-5) 0 var(--s-6);
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+  .sadok::after {
+    content: ""; position: absolute; inset: 0 calc(-1 * var(--s-3));
+    border: var(--border) solid var(--color-text); border-radius: var(--radius);
+    opacity: 0; pointer-events: none;
+  }
+  .sadok:target::after { opacity: 1; }
+  .sadok:target :global(.plate__fill) { opacity: 1; }
+  .sadok:target :global(.plate__num) { color: var(--color-bg); }
+
+  .sadok__top { display: flex; align-items: center; gap: var(--s-5); }
+  .sadok__name { display: grid; gap: var(--s-1); min-width: 0; }
+  .sadok__title { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); line-height: 1.1; letter-spacing: -0.01em; outline-offset: 4px; }
+  .sadok__route { width: 100%; min-height: var(--btn-h); }
+  .sadok__title:focus { outline: none; }
+  .sadok__addr, .sadok__hours { color: var(--color-muted); }
+  .sadok__hours { color: var(--color-text); }
+
+  .sadok__tel {
+    display: flex; align-items: center; gap: var(--s-3);
+    min-height: 3.5rem; padding: var(--s-2) 0;
+    border-block: 1px solid var(--color-line);
+    font-weight: var(--weight-bold); font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem); line-height: 1.1;
+    text-decoration: none;
+    transition: color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .sadok__tel :global(svg) { width: var(--icon); height: var(--icon); flex: none; color: var(--color-signal); }
+  .sadok__tel:hover { color: var(--color-signal); }
+  .sadok__tel:active { transform: translateY(1px); }
+
+  .sadok__more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+  .sadok__more :global(.future-link) { min-height: var(--tap); }
+
+  .sadky__price { margin-top: var(--s-5); font-size: var(--fs-lead); line-height: 1.45; }
+
+  @media (min-width: 48rem) {
+    .sadky__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--gap); }
+  }
+  @media (min-width: 64rem) {
+    .sadky__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--color-line-strong); }
+    .sadok { padding: var(--s-6) var(--s-6) var(--s-6); border-bottom: 0; }
+    .sadok:first-child { padding-left: 0; }
+    .sadok:last-child { padding-right: 0; }
+    .sadok + .sadok { border-left: 1px solid var(--color-line-strong); }
+    .sadok::after { inset: var(--s-3) var(--s-2); }
+    .sadok:first-child::after { left: calc(-1 * var(--s-3)); }
+    .sadok:last-child::after { right: calc(-1 * var(--s-3)); }
+    .sadok__top { flex-direction: column; align-items: flex-start; gap: var(--s-5); }
+    .sadok__tel { font-size: var(--fs-lead); min-height: var(--tap); border-top: 0; }
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+// «До 12 дітей у групі»: the numeral 12 beside the head and the action, age groups as four rising steps,
+// three formats as a full-width band. The 33а plate marks the one sadok with a different opening hour.
+import Pentagon from "./Pentagon.astro";
+
+const groups = [
+  { name: "Молодша", age: "2–3 роки" },
+  { name: "Середня", age: "3–4 роки" },
+  { name: "Старша", age: "4–5 років" },
+  { name: "Підготовча", age: "5–6 років" },
+];
+---
+<section id="formaty" class="formaty" aria-labelledby="formaty-title">
+  <div class="container formaty__grid">
+    <div class="formaty__numeral tnum" aria-hidden="true">12</div>
+
+    <div class="formaty__head">
+      <h2 class="h2" id="formaty-title">До 12 дітей у групі</h2>
+      <p class="lead formaty__lead">Приймаємо дітей з 2 років. Групи поділені за віком.</p>
+      <a class="btn btn--secondary formaty__cta" href="#sadky">Обрати свій садок</a>
+    </div>
+
+    <ol class="steps" aria-label="Вікові групи" data-reveal>
+      {groups.map((g, i) => (
+        <li class="step" style={`--step:${i}`}>
+          <span class="step__name">{g.name}</span>
+          <span class="step__age tnum">{g.age}</span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="formats-band" data-reveal style="--reveal-delay:60ms">
+      <h3 class="formats-band__title">Три формати</h3>
+      <dl class="formats">
+        <div class="format">
+          <dt>Садок повного дня</dt>
+          <dd>
+            <span>Пн–пт з 8:00 до 19:00.</span>
+            <span class="format__mark"><Pentagon number="33а" size="mini" /> на Личаківській — з 8:30.</span>
+          </dd>
+        </div>
+        <div class="format">
+          <dt>Міні-садок неповного дня</dt>
+          <dd>Коротший день у садку. Умови й години — за телефоном вашого садка.</dd>
+        </div>
+        <div class="format">
+          <dt>Підготовка до школи</dt>
+          <dd>Підготовча група для дітей 5–6 років.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .formaty { padding-block: 0 var(--section-y); }
+  .formaty__grid { display: grid; gap: var(--s-5); }
+  .formaty__numeral {
+    font-family: var(--font-display); font-weight: var(--weight-bold);
+    font-size: var(--fs-numeral); line-height: 0.8; letter-spacing: -0.05em;
+    color: var(--color-signal);
+  }
+  .formaty__lead { margin-top: var(--s-4); }
+  .formaty__cta { margin-top: var(--s-5); }
+
+  /* Age groups: four rising steps (the child grows from group to group) */
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-5); }
+  .step {
+    display: grid; align-content: end; gap: var(--s-1);
+    padding: var(--s-4); min-height: 6rem;
+    border-top: var(--border) solid var(--color-text);
+    background: var(--color-well);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .step__name { font-weight: var(--weight-bold); font-size: var(--fs-title); line-height: var(--lh-title); }
+  .step__age { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--fs-lead); color: var(--color-signal); }
+
+  /* Formats: full-width band of three */
+  .formats-band { margin-top: var(--s-6); }
+  .formats-band__title { font-family: var(--font-display); }
+  .formats { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--s-4); border-top: var(--border) solid var(--color-text); }
+  .format { display: grid; align-content: start; gap: var(--s-2); padding-block: var(--s-4); border-bottom: 1px solid var(--color-line-strong); }
+  .format dt { font-weight: var(--weight-bold); font-size: var(--fs-title); line-height: var(--lh-title); }
+  .format dd { display: grid; gap: var(--s-2); color: var(--color-muted); }
+  .format__mark { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--color-text); }
+
+  @media (min-width: 48rem) {
+    .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: var(--s-3); }
+    .step { min-height: calc(7rem + var(--step) * 2.5rem); }
+    .formats { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--color-line-strong); }
+    .format { padding: var(--s-5) var(--s-5) var(--s-5) 0; border-bottom: 0; }
+    .format + .format { padding-left: var(--s-5); border-left: 1px solid var(--color-line-strong); }
+  }
+  @media (min-width: 64rem) {
+    .formaty__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--gap); align-items: end; }
+    .formaty__numeral { grid-column: 1 / span 5; }
+    .formaty__head { grid-column: 6 / span 7; }
+    .steps { grid-column: 1 / -1; margin-top: 0; }
+    .formats-band { grid-column: 1 / -1; margin-top: var(--s-5); }
+  }
+</style>

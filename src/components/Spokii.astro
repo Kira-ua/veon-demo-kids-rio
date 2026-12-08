@@ -1,0 +1,64 @@
+---
+// «Ліцензований садок з 2015 року»: a quiet paper change, six trust facts in two ruled columns (C-005, C-006, C-007).
+import FutureLink from "./FutureLink.astro";
+import { futureNote } from "../data/rio";
+
+const facts = [
+  { term: "Ліцензія", value: "Ліцензований приватний садок" },
+  { term: "Досвід", value: "Працюємо з 2015 року" },
+  { term: "Групи", value: "До 12 дітей, поділ за віком" },
+  { term: "Нагляд", value: "Відеоспостереження" },
+  { term: "Простір", value: "Окрема територія садка" },
+  { term: "Безпека", value: "Охорона" },
+];
+---
+<section id="spokii" class="spokii" data-rec="R-006" aria-labelledby="spokii-title">
+  <div class="container spokii__grid">
+    <div class="spokii__head">
+      <h2 class="h2" id="spokii-title">Ліцензований садок з&nbsp;2015 року</h2>
+      <p class="spokii__more">
+        <FutureLink note={futureNote}>Відгуки батьків</FutureLink>
+      </p>
+    </div>
+
+    <dl class="trust" data-reveal>
+      {facts.map((f) => (
+        <div class="trust__row">
+          <dt>{f.term}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <figure class="spokii__slot" data-reveal style="--reveal-delay:60ms">
+      <div class="slot__frame spokii__frame">
+        <span>Зображення клієнта: територія садка</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .spokii { padding-block: var(--section-y); background: var(--color-well); }
+  .spokii__grid { display: grid; gap: var(--s-6); }
+  .spokii__more { margin-top: var(--s-5); }
+  .spokii__more :global(.future-link) { min-height: var(--tap); }
+
+  .trust { display: grid; grid-template-columns: minmax(0, 1fr); border-top: var(--border) solid var(--color-text); }
+  .trust__row { display: grid; gap: var(--s-1); padding-block: var(--s-4); border-bottom: 1px solid var(--color-line-strong); }
+  .trust__row dt { color: var(--color-muted); font-size: var(--fs-small); }
+  .trust__row dd { font-weight: var(--weight-bold); font-size: var(--fs-title); line-height: var(--lh-title); }
+
+  .spokii__frame { aspect-ratio: 4 / 3; }
+
+  @media (min-width: 48rem) {
+    .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  }
+  @media (min-width: 64rem) {
+    .spokii__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7) var(--gap); align-items: start; }
+    .spokii__head { grid-column: 1 / span 5; }
+    .trust { grid-column: 6 / span 7; }
+    .spokii__slot { grid-column: 1 / -1; max-width: none; }
+    .spokii__frame { aspect-ratio: 16 / 5; }
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+// First screen: orange field, H1, one sentence, four facts, the primary action and three address plates.
+import Pentagon from "./Pentagon.astro";
+import { sadky } from "../data/rio";
+
+const facts = [
+  { term: "Вік", value: "з 2 років" },
+  { term: "Група", value: "до 12 дітей" },
+  { term: "Графік", value: "пн–пт до 19:00" },
+  { term: "Статус", value: "ліцензований садок" },
+];
+---
+<section id="hero" class="hero" data-rec="R-002,R-103,G-R002,R-302" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__main">
+      <h1 class="hero__title" id="hero-title">Приватний садок РІО у&nbsp;Львові та&nbsp;Брюховичах</h1>
+      <p class="hero__lead">Три адреси, у кожної свій телефон: оберіть садок поруч і зателефонуйте напряму.</p>
+      <dl class="hero__facts rise">
+        {facts.map((f) => (
+          <div class="hero__fact">
+            <dt>{f.term}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <a class="btn btn--primary hero__cta rise" href="#sadky">Обрати свій садок</a>
+    </div>
+
+    <p class="hero__pick" id="hero-pick">Оберіть адресу свого садка:</p>
+    <ul class="hero__plates" aria-labelledby="hero-pick">
+      {sadky.map((s, i) => (
+        <li class="hplate rise" style={`--i:${i + 2}`}>
+          <a class="hplate__link" href={`#${s.id}`}>
+            <Pentagon number={s.number} size="hero" />
+            <span class="hplate__text">
+              <span class="hplate__street">{s.street}<span class="visually-hidden">, {s.number}</span></span>
+              <span class="hplate__hours">{s.hours}</span>
+            </span>
+          </a>
+          <a class="hplate__tel tnum" href={`tel:${s.tel}`}><span class="visually-hidden">Подзвонити в садок {s.street}: </span>{s.phone}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero { background: var(--color-field); color: var(--color-accent-ink); --color-focus: var(--color-accent-ink); }
+  .hero__grid { display: grid; gap: var(--s-6); padding-block: var(--s-5) var(--s-6); }
+  .hero__title { font-size: var(--fs-h1); line-height: 1.05; max-width: 13ch; }
+  .hero__lead { margin-top: var(--s-4); font-size: var(--fs-lead); line-height: 1.45; max-width: 34ch; }
+
+  .hero__facts {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-4);
+    margin-top: var(--s-5); padding-top: var(--s-4);
+    border-top: var(--border) solid var(--color-text);
+  }
+  .hero__fact { display: flex; flex-direction: column-reverse; gap: 0; }
+  .hero__fact dt { font-size: var(--fs-small); line-height: 1.4; }
+  .hero__fact dd { font-weight: var(--weight-bold); font-size: var(--fs-body); line-height: 1.25; }
+
+  .hero__cta { margin-top: var(--s-5); width: 100%; --i: 1; }
+  .hero__cta:hover { background: var(--color-bg); color: var(--color-text); }
+
+  .hero__pick { margin-bottom: calc(-1 * var(--s-4)); font-weight: var(--weight-bold); }
+  /* Plates: mobile row of three anchors */
+  .hero__plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+  .hplate { min-width: 0; }
+  .hplate__link {
+    display: grid; justify-items: start; gap: var(--s-2);
+    min-height: 6rem; padding: var(--s-1) 0; border-radius: var(--radius);
+    text-decoration: none;
+  }
+  .hplate__link :global(.plate) { transition: transform var(--dur-micro) var(--ease-out); }
+  .hplate__link:hover .hplate__street { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .hplate__link:active :global(.plate) { transform: translateY(1px); }
+  .hplate__text { display: grid; }
+  .hplate__street { font-weight: var(--weight-bold); font-size: var(--fs-body); line-height: 1.25; overflow-wrap: anywhere; }
+  .hplate__hours, .hplate__tel { display: none; }
+
+  @media (min-width: 48rem) {
+    .hero__grid { padding-block: var(--s-7); }
+    .hero__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hero__cta { width: auto; }
+    .hero__plates { gap: var(--s-5); }
+    .hplate__hours { display: block; font-size: var(--fs-small); }
+    .hplate__tel {
+      display: inline-flex; align-items: center; min-height: var(--tap);
+      font-weight: var(--weight-bold); font-size: var(--fs-title); text-decoration: none;
+      border-bottom: var(--border) solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .hplate__tel:hover { border-bottom-color: var(--color-text); }
+  }
+
+  @media (min-width: 64rem) {
+    .hero__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap);
+      align-items: center;
+      min-height: min(calc(100svh - var(--header-h)), 52rem);
+      padding-block: var(--s-7);
+    }
+    .hero__main { grid-column: 1 / span 7; }
+    .hero__pick { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .hero__title { max-width: 12ch; }
+    .hero__plates { grid-column: 9 / span 4; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: var(--border) solid var(--color-text); }
+    .hplate { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--color-line-strong); }
+    .hplate__link { grid-column: 1 / -1; grid-row: 1; grid-template-columns: subgrid; column-gap: var(--s-5); align-items: center; min-height: 0; }
+    .hplate__text { gap: var(--s-1); }
+    .hplate__street { font-size: var(--fs-title); }
+    .hplate__tel { grid-column: 2; grid-row: 2; justify-self: start; }
+  }
+
+  /* Effect 1: plates, facts and action settle in place (CSS only, H1 is never animated) */
+  .rise { animation: rise var(--dur-hero) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+  @media (max-width: 47.99rem) { .rise { animation-delay: 0ms; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(var(--rise)); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+</style>
