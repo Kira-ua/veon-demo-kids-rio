@@ -2,11 +2,12 @@
 // Last row inside the dark contacts band: logo, copyright, privacy policy (future page). No contractor ads (I-010).
 import FutureLink from "./FutureLink.astro";
 import { futureNote } from "../data/rio";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <footer class="site-footer" data-rec="R-012">
   <div class="container site-footer__row">
     <a class="site-footer__logo" href="#top" aria-label="Дитячий садок РІО, на початок сторінки">
-      <img src="/img/logo-rio-120.webp" srcset="/img/logo-rio-120.webp 120w, /img/logo-rio-240.webp 240w" sizes="48px" width="48" height="47" alt="" />
+      <img src={`${B}img/logo-rio-120.webp`} srcset={`${B}img/logo-rio-120.webp 120w, ${B}img/logo-rio-240.webp 240w`} sizes="48px" width="48" height="47" alt="" />
     </a>
     <p class="site-footer__copy">© 2026 Приватний дитячий садок «РІО»</p>
     <FutureLink note={futureNote} class="site-footer__policy">Політика конфіденційності</FutureLink>

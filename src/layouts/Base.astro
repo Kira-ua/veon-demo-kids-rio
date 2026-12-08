@@ -4,6 +4,7 @@ import "../styles/global.css";
 
 interface Props { lang: string; title: string; description: string; canonical?: string; }
 const { lang, title, description, canonical } = Astro.props;
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <!doctype html>
 <html lang={lang}>
@@ -18,8 +19,8 @@ const { lang, title, description, canonical } = Astro.props;
     <meta property="og:description" content={description} />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#E07000" />
-    <link rel="icon" type="image/png" href="/img/logo-rio-240.png" />
-    <link rel="preload" href="/fonts/geologica-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href={`${B}img/logo-rio-240.png`} />
+    <link rel="preload" href={`${B}fonts/geologica-cyrillic-700-normal.woff2`} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body id="top">
